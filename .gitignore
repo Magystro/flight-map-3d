@@ -1,0 +1,18 @@
+﻿# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Node / Next
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+
+# Dati generati e cache DEM
+backend/output/
+backend/.cache/
+
+# Windows
+Thumbs.db
+desktop.ini
