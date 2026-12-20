@@ -5,19 +5,29 @@ Licenza: PolyForm Noncommercial 1.0.0. Uso personale, di studio e non commercial
 Genera un quadro topografico con la rotta di un volo (che segue la quota reale), pronto per la stampa multicolore.
 Formato predefinito: **20×20 cm** (80% del formato originale), con cornice di 8 mm inclusa. Il formato **25×25 cm** resta selezionabile.
 
-## Avvio (Windows, PowerShell)
+## Avvio (Windows)
 
-**Versione lite, senza Node/npm (consigliata):** l'interfaccia è già compilata e la serve il backend Python.
-```powershell
-Unblock-File .\start-lite.ps1
-.\start-lite.ps1
-```
-Apre http://localhost:8000. Serve Python 3.10+. Il primo avvio installa le dipendenze Python (circa 1 minuto).
+1. Installa **Python 3.10 o superiore** da https://www.python.org/downloads/ (spunta *Add python.exe to PATH*).
+2. Estrai lo zip (o clona la repo) in una cartella.
+3. **Doppio clic su `avvia.bat`.**
 
-**Versione sviluppo:** `.\start.ps1` apre http://localhost:3000 e richiede anche Node 18+ (`npm install` può essere lento).
+Si apre una finestra nera e, dopo pochi secondi, il browser su http://localhost:8000.
+Il primo avvio prepara l'ambiente Python e scarica le dipendenze (circa 1 minuto, serve internet); i successivi sono immediati.
+**Lascia aperta la finestra nera** mentre usi il programma: chiudendola si ferma.
+Se rilanci `avvia.bat` mentre il programma è già aperto, riapre solo la pagina nel browser.
 
-Se PowerShell dice che lo script non è firmato: `Unblock-File .\start-lite.ps1`, oppure, solo per la finestra corrente,
-`Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass`.
+Se Windows mostra *"Windows ha protetto il PC"* o un avviso di sicurezza per un file scaricato, scegli *Ulteriori informazioni → Esegui comunque* (o *Esegui*).
+
+**Versione sviluppo** (interfaccia Next.js su http://localhost:3000, serve anche Node.js 18+): doppio clic su `avvia-sviluppo.bat`.
+
+### Problemi comuni
+| Messaggio | Causa e soluzione |
+|---|---|
+| `start-lite.ps1 cannot be loaded… is not digitally signed` | Hai lanciato `.\start-lite.ps1` da PowerShell: Windows blocca gli script scaricati da internet. Usa `avvia.bat`, oppure `powershell -ExecutionPolicy Bypass -File .\start-lite.ps1`. |
+| `Python 3.10 o superiore non trovato` | Installa Python (vedi sopra), chiudi la finestra e rilancia `avvia.bat`. |
+| `La porta 8000 è occupata` | Un altro programma usa la porta 8000: chiudilo o riavvia il PC. |
+| Nella pagina: `Il backend non risponde` | La finestra nera è stata chiusa: rilancia `avvia.bat`. |
+| `Dati di elevazione non disponibili` | Il programma scarica le quote del terreno da internet: controlla la connessione. |
 
 ## Uso
 1. Su Flightradar24 apri il volo dalla cronologia dell'aeromobile e scarica il **CSV** (o il KML). Con Gold sono disponibili 365 giorni.

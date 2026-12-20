@@ -83,7 +83,7 @@ export default function Home() {
       const msg = err instanceof Error ? err.message : String(err);
       setError(
         msg.includes("Failed to fetch")
-          ? "Il backend non risponde su " + API + ". Avvialo con start.ps1."
+          ? "Il backend non risponde su " + (API || window.location.origin) + ". Avvialo con un doppio clic su avvia.bat (e lascia aperta la sua finestra)."
           : msg
       );
     } finally {
